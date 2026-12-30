@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAMPIS – turnaj ve stolním tenise od seznamu hráčů po vítěze</title>
+  <meta name="description" content="Program pro pořadatele turnajů ve stolním tenise. Losuje, posílá hráče ke stolům, počítá pořadí a kreslí pavouk. Zdarma, česky a bez internetu.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="LAMPIS – turnaj ve stolním tenise">
+  <meta property="og:description" content="Losuje, posílá hráče ke stolům, počítá pořadí a kreslí pavouk. Zdarma, česky a bez internetu.">
+  <meta property="og:url" content="https://vladislavvalek.github.io/LAMPIS/">
+  <meta property="og:image" content="https://vladislavvalek.github.io/LAMPIS/obrazky/video-nahled.jpg">
+  <link rel="icon" type="image/png" href="obrazky/logo.png">
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #475569;
+      --blue: #2563eb;
+      --line: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f8fafc;
+      font: 1.0625rem/1.65 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    ol,
+    ul,
+    figure {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.4vw, 3.2rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.4vw, 2rem);
+      line-height: 1.2;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    video:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(68rem, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    .hero {
+      border-bottom: 1px solid #bfdbfe;
+      background:
+        radial-gradient(circle at 4% 0, rgb(254 215 170 / 0.75), transparent 28rem),
+        radial-gradient(circle at 98% 100%, rgb(221 214 254 / 0.9), transparent 30rem),
+        linear-gradient(180deg, #dbeafe 0%, #f0f7ff 100%);
+    }
+
+    .hero .wrap {
+      display: grid;
+      gap: 1rem 3rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding-block: 2.75rem 3rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+    }
+
+    .brand img {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    .lead {
+      max-width: 36rem;
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #334155;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .chips li {
+      border: 1px solid;
+      border-radius: 999px;
+      padding: 0.15rem 0.85rem;
+      background: #fff;
+    }
+
+    .chips li:nth-child(4n + 1) {
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .chips li:nth-child(4n + 2) {
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
+    .chips li:nth-child(4n + 3) {
+      color: #be185d;
+      border-color: #f9a8d4;
+    }
+
+    .chips li:nth-child(4n + 4) {
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+
+    .get {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      border-radius: 0.9rem;
+      padding: 0.95rem 1.7rem;
+      background: var(--blue);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px -10px rgb(37 99 235 / 0.8);
+    }
+
+    .button:hover {
+      background: #1d4ed8;
+    }
+
+    .button svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex: none;
+    }
+
+    .small {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .phone {
+      display: none;
+      margin-top: 1rem;
+      border: 1px solid #fcd34d;
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.9rem;
+      background: #fffbeb;
+      font-size: 1rem;
+      color: #78350f;
+    }
+
+    .paddle {
+      width: clamp(9rem, 22vw, 16rem);
+      height: auto;
+    }
+
+    section {
+      padding-block: 3rem;
+    }
+
+    section h2 + p {
+      margin-top: 0.5rem;
+      color: var(--muted);
+    }
+
+    .video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin-top: 1.5rem;
+      border-radius: 1rem;
+      background: #172554;
+      box-shadow: 0 24px 50px -24px rgb(15 23 42 / 0.5);
+    }
+
+    .player {
+      position: relative;
+    }
+
+    .play {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      width: clamp(4rem, 12vw, 6.5rem);
+      height: clamp(4rem, 12vw, 6.5rem);
+      border: 4px solid #fff;
+      border-radius: 50%;
+      padding: 0;
+      background: #ea580c;
+      color: #fff;
+      box-shadow: 0 12px 30px -8px rgb(15 23 42 / 0.6);
+      cursor: pointer;
+    }
+
+    .play:hover {
+      background: #c2410c;
+    }
+
+    .play svg {
+      width: 48%;
+      height: 48%;
+      margin-left: 8%;
+    }
+
+    .play[hidden] {
+      display: none;
+    }
+
+    .steps-section {
+      border-block: 1px solid #fed7aa;
+      background: linear-gradient(90deg, #fff7ed, #fefce8);
+    }
+
+    .steps {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      margin-top: 1.5rem;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      border: 1px solid #fed7aa;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      background: #fff;
+      counter-increment: step;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      margin-bottom: 0.75rem;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .steps p {
+      margin-top: 0.35rem;
+      color: var(--muted);
+    }
+
+    .shots {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      margin-top: 1.5rem;
+    }
+
+    .shots figure {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    .shots a {
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .shots img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .shots figcaption {
+      padding: 1rem 1.25rem 1.25rem;
+      color: var(--muted);
+    }
+
+    .shots h3 {
+      margin-bottom: 0.25rem;
+      color: var(--ink);
+    }
+
+    .more {
+      display: grid;
+      gap: 0.4rem 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+      margin-top: 1.75rem;
+      padding-left: 1.2rem;
+    }
+
+    .more li::marker {
+      color: var(--blue);
+    }
+
+    .cards {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      padding-bottom: 3rem;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.25rem 1.4rem;
+      background: #fff;
+    }
+
+    .card p,
+    .card li {
+      margin-top: 0.4rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 1.1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-block: 1.75rem 2.5rem;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 46rem) {
+      .hero .wrap {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 1.75rem 2.25rem;
+      }
+
+      .paddle {
+        display: none;
+      }
+
+      .phone {
+        display: block;
+      }
+
+      section {
+        padding-block: 2.25rem;
+      }
+
+      .button {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <p class="brand"><img src="obrazky/logo.png" alt="" width="48" height="48">LAMPIS</p>
+        <h1>Turnaj ve stolním tenise bez&nbsp;papírů a&nbsp;počítání</h1>
+        <p class="lead">Zapíšete hráče a kolik máte stolů. Program losuje, posílá hráče ke stolům, počítá pořadí a kreslí pavouk.</p>
+        <ul class="chips">
+          <li>Zdarma</li>
+          <li>Česky</li>
+          <li>Bez internetu</li>
+          <li>Bez reklam</li>
+        </ul>
+        <p class="get">
+          <a class="button" href="https://github.com/vladislavvalek/LAMPIS/releases/latest/download/TurnajApp-instalace.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+            Stáhnout pro Windows</a>
+          <span class="small">Windows 10 a 11, asi 47 MB.<br>Bez placení a přihlašování.</span>
+        </p>
+        <p class="phone">Program je pro počítač. Když stránku čtete v telefonu, pošlete si odkaz do počítače.</p>
+      </div>
+      <svg class="paddle" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="19.6" cy="17.6" r="2.7" fill="#fb923c"/>
+        <g transform="rotate(-38 12 12)">
+          <rect x="10.5" y="14.5" width="3" height="8.6" rx="1.3" fill="#b45309"/>
+          <path d="M6.6 11.9C8.4 14.9 10.5 14.7 10.5 17h3c0-2.3 2.1-2.1 3.9-5.1z" fill="#e7b56f"/>
+          <path d="M12 .8c4 0 6.7 3 6.7 6.9 0 1.7-.5 3.2-1.3 4.4H6.6a8 8 0 0 1-1.3-4.4C5.3 3.8 8 .8 12 .8z" fill="#dc2626"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" id="video">
+      <h2>Podívejte se, jak to chodí</h2>
+      <p>Celý turnaj za minutu a čtvrt. Video je bez zvuku, vysvětlivky jsou v obraze. Hráči jsou vymyšlení.</p>
+      <div class="player">
+      <video class="video" controls playsinline preload="metadata" poster="obrazky/video-nahled.jpg" width="1920" height="1080">
+        <source src="LAMPIS-video.mp4" type="video/mp4">
+        Video se tady nepřehraje, <a href="LAMPIS-video.mp4">stáhněte si ho</a>.
+      </video>
+      <button class="play" type="button" aria-label="Přehrát video" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
+      </button>
+      </div>
+    </section>
+
+    <section class="steps-section" id="jak-zacit">
+      <div class="wrap">
+        <h2>Jak začít</h2>
+        <ol class="steps">
+          <li>
+            <h3>Stáhněte a otevřete</h3>
+            <p>Klepněte na „Stáhnout pro Windows“. Stažený soubor otevřete a poklepejte na to, co je uvnitř.</p>
+          </li>
+          <li>
+            <h3>Modrého okna se nelekněte</h3>
+            <p>Windows tak hlásí každý program, který ještě neznají. Klepněte na „Další informace“ a potom na „Přesto spustit“. Když tam ta možnost není, zkuste jiný počítač.</p>
+          </li>
+          <li>
+            <h3>Nainstalujte</h3>
+            <p>Klepněte na „Nainstalovat“. Program se sám otevře a na ploše zůstane ikona pro příště.</p>
+          </li>
+          <li>
+            <h3>Zkuste turnaj nanečisto</h3>
+            <p>Klepněte na „Začít zkoušku“. S vymyšlenými hráči projdete celý turnaj za pár minut a nic se nedá pokazit.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap" id="co-umi">
+      <h2>Co udělá za vás</h2>
+      <div class="shots">
+        <figure>
+          <a href="obrazky/stoly.webp"><img src="obrazky/stoly.webp" alt="Čtyři stoly s dvojicemi, které právě hrají, a seznam dalších zápasů" width="1280" height="620" loading="lazy"></a>
+          <figcaption>
+            <h3>Posílá hráče ke stolům</h3>
+            Vidíte, kdo kde hraje a kdo je další na řadě. Výsledek zapíšete dvěma klepnutími.
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="obrazky/divaci.webp"><img src="obrazky/divaci.webp" alt="Obrazovka pro diváky s velkými jmény u stolů, pořadím dalších zápasů a výsledky" width="1280" height="620" loading="lazy"></a>
+          <figcaption>
+            <h3>Ukazuje turnaj divákům</h3>
+            Stačí druhý monitor nebo projektor. Hráči hned vidí, ke kterému stolu mají jít.
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="obrazky/pavouk.webp"><img src="obrazky/pavouk.webp" alt="Pavouk od čtvrtfinále po finále s vyplněnými výsledky" width="1280" height="620" loading="lazy"></a>
+          <figcaption>
+            <h3>Nakreslí pavouk</h3>
+            Nejlepší ze skupin postoupí sami a pavouk se vyplňuje s každým výsledkem.
+          </figcaption>
+        </figure>
+      </div>
+      <ul class="more">
+        <li>Skupiny a pavouk, každý s každým i švýcarský systém</li>
+        <li>Čtyřhra po turnaji, páry sestaví podle výsledků</li>
+        <li>Výsledky v PDF a tabulky pro ruční zápis na papír</li>
+        <li>Databáze hráčů s vlastním žebříčkem</li>
+        <li>Rozehraný turnaj přežije vypnutí počítače</li>
+        <li>Umí i volejbal: týmy, kurty a sety do 25</li>
+      </ul>
+    </section>
+
+    <div class="wrap cards">
+      <div class="card">
+        <h3>Už LAMPIS máte?</h3>
+        <p>Program ukončete a novou verzi nainstalujte přes starou. Hráči, výsledky i rozehraný turnaj zůstanou. <a href="https://github.com/vladislavvalek/LAMPIS/releases/latest">Co je nového</a></p>
+      </div>
+      <div class="card">
+        <h3>Verze na flashku</h3>
+        <p>Neinstaluje se. Stáhněte <a href="https://github.com/vladislavvalek/LAMPIS/releases/latest/download/TurnajApp.zip">přenosnou verzi</a>, celou ji rozbalte a spusťte TurnajApp.exe. Návod je uvnitř.</p>
+      </div>
+      <div class="card" id="podminky">
+        <h3>Podmínky</h3>
+        <ul>
+          <li>Je zdarma, na turnaje i tréninky. Pošlete odkaz dalším pořadatelům.</li>
+          <li>Není na výdělek: neprodávejte ji ani za ni nic nevybírejte. Startovné na turnaji nevadí.</li>
+          <li>Je bez záruky, za chybu nebo ztracená data autor neručí. Na důležitý turnaj si vytiskněte i tabulky pro ruční zápis.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Hráči a výsledky zůstávají ve vašem počítači, program nic nikam neposílá.</p>
+      <p>Nevíte si rady? Kontakt na autora najdete v programu pod otazníkem v horní liště.</p>
+      <p>LAMPIS (TurnajApp) © 2026 Laďoš</p>
+    </div>
+  </footer>
+  <script>
+    // Velké tlačítko přes náhled videa; bez skriptu zůstane obyčejné ovládání dole.
+    const video = document.querySelector("video");
+    const play = document.querySelector(".play");
+    play.hidden = false;
+    play.addEventListener("click", () => video.play());
+    video.addEventListener("play", () => { play.hidden = true; });
+    video.addEventListener("ended", () => { play.hidden = false; });
+  </script>
+</body>
+</html>

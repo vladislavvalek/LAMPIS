@@ -1,24 +1,15 @@
 # LAMPIS
 
-Program pro pořadatele turnajů ve stolním tenise. Zapíšete hráče a kolik máte stolů, program losuje, posílá hráče ke stolům, počítá pořadí a kreslí pavouk. Je zdarma, česky a funguje bez internetu.
+[![Turnaj ve stolním tenise bez papírů a počítání](obrazky/nahled.jpg)](https://vladislavvalek.github.io/LAMPIS/)
 
-**[Stáhnout pro Windows](https://github.com/vladislavvalek/LAMPIS/releases/latest/download/TurnajApp-instalace.zip)** · [Stránka s videem a návodem](https://vladislavvalek.github.io/LAMPIS/) · [Co je nového](https://github.com/vladislavvalek/LAMPIS/releases/latest)
+Program na turnaje ve stolním tenise. Učitel a pinčák si ho udělal pro sebe a byla by škoda nedat ho ostatním. Je zdarma, česky a funguje bez internetu.
 
-[![Stoly, u kterých se hraje, a další zápasy na řadě](obrazky/stoly.webp)](https://vladislavvalek.github.io/LAMPIS/)
+**Stažení, video a návod: [vladislavvalek.github.io/LAMPIS](https://vladislavvalek.github.io/LAMPIS/)**
 
-## Jak začít
+- Zapíšete hráče a výsledky. Program rozlosuje skupiny, posílá hráče ke stolům, počítá pořadí a nakreslí pavouk.
+- Nic nikam neposílá. Hráči i výsledky zůstanou ve vašem počítači.
+- Nejnovější verze pro Windows 10 a 11 je vždycky mezi [vydáními](https://github.com/vladislavvalek/LAMPIS/releases/latest).
 
-1. Stažený soubor otevřete a poklepejte na to, co je uvnitř.
-2. Když Windows ukážou modré okno, klepněte na „Další informace“ a potom na „Přesto spustit“. Hlásí tak každý program, který ještě neznají.
-3. Klepněte na „Nainstalovat“. Program se sám otevře a na ploše zůstane ikona.
-4. Klepněte na „Začít zkoušku“ a projděte si celý turnaj s vymyšlenými hráči.
+Používejte ho na turnajích i trénincích a pošlete odkaz dál. Neprodávejte ho a nic za něj nevybírejte, startovné na turnaji nevadí. Je bez záruky.
 
-Na flashku se hodí [přenosná verze](https://github.com/vladislavvalek/LAMPIS/releases/latest/download/TurnajApp.zip), která se neinstaluje.
-
-## Podmínky
-
-- Je zdarma, na turnaje i tréninky. Pošlete odkaz dalším pořadatelům.
-- Není na výdělek: neprodávejte ji ani za ni nic nevybírejte. Startovné na turnaji nevadí.
-- Je bez záruky, za chybu nebo ztracená data autor neručí.
-
-Kontakt na autora je v programu pod otazníkem v horní liště. Zdrojový kód tu není, tenhle projekt slouží jen ke stažení hotového programu.
+Tady je jen webová stránka. Zdrojový kód programu veřejný není.

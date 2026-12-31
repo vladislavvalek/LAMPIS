@@ -314,6 +314,25 @@
   .more h3 { padding: 1rem 1.2rem 0; font-size: 1.12rem; }
   .more p { padding: .2rem 1.2rem 1.2rem; font-size: 1rem; line-height: 1.5; color: var(--muted); }
 
+  /* ---------- piškvorky ---------- */
+  .five { overflow: hidden; background: linear-gradient(180deg, #fff, rgb(255 255 255 / .35) 12% 88%, #fff), repeating-linear-gradient(0deg, #cfe1fb 0 1px, transparent 1px 2rem), repeating-linear-gradient(90deg, #cfe1fb 0 1px, transparent 1px 2rem), #fffefa; }
+  .five .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 4.5rem; align-items: center; }
+  .five .game p { margin-top: .9rem; font-size: 1.2rem; }
+  .five .rules { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .five .rules li { position: relative; margin-top: .9rem; padding-left: 2.6rem; font-size: 1.1rem; line-height: 1.5; }
+  .five .rules li::before { content: ""; position: absolute; left: 0; top: .05rem; width: 1.65rem; height: 1.65rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d62f2f' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M4.500 5.200Q12 11.500 19.600 19.200M19.200 4.600Q12.600 12 4.800 19.500'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .five .rules li:nth-child(even)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f55c4' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M9.500 4.100C4.700 5.300 2.800 11 5 15.700C7.400 20.700 14.600 21.500 18.200 17.300C21.700 13.100 20.300 6.300 15.400 4.300C13 3.300 10.600 3.600 8.700 4.700'/%3E%3C/svg%3E"); }
+  .five .desk { position: relative; }
+  .five .sheet { display: block; width: 100%; transform: rotate(2.2deg); box-shadow: 0 1.5rem 2.6rem rgb(30 58 110 / .3), 0 .15rem .3rem rgb(30 58 110 / .2); }
+  .five .pencil { position: absolute; right: -4%; bottom: 3%; width: 46%; transform: rotate(-24deg); filter: drop-shadow(0 .4rem .4rem rgb(30 58 110 / .35)); }
+  .five .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin: 4rem 0 0; padding: 0; list-style: none; }
+  .five .cards li { overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fff; box-shadow: 0 1rem 2rem rgb(30 58 110 / .14); }
+  .five .cards div { display: grid; height: 14.5rem; padding: 1.3rem; overflow: hidden; background: var(--c); }
+  .five .cards img { display: block; width: 100%; align-self: center; border-radius: .6rem; box-shadow: 0 .6rem 1.4rem rgb(15 23 42 / .2); }
+  .five .cards .paper img { border-radius: 0; transform: rotate(-1.6deg); }
+  .five h3 { padding: 1rem 1.3rem 0; }
+  .five .cards p { padding: .2rem 1.3rem 1.3rem; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+
   /* ---------- fotky ---------- */
   .proof { overflow: hidden; background: repeating-linear-gradient(90deg, rgb(110 66 22 / .13) 0 2px, transparent 2px 5.4rem), repeating-linear-gradient(0deg, rgb(255 236 205 / .12) 0 1px, transparent 1px .5rem), linear-gradient(180deg, #d9a765, #bd8240); }
   .proof .intro { padding: 1.6rem 2rem; border-radius: 1rem; background: rgb(255 253 246 / .96); box-shadow: 0 1rem 2rem rgb(71 40 10 / .3); max-width: 50rem; }
@@ -412,7 +431,11 @@
     .doodles { padding: 2rem 0 1.2rem; justify-content: center; }
     .sure ul { grid-template-columns: repeat(2, 1fr); gap: 1.8rem 1rem; }
     .sure li:last-child { grid-column: 1 / -1; }
-    .facts, .prints { grid-template-columns: 1fr; }
+    .facts, .prints, .five .game, .five .cards { grid-template-columns: 1fr; }
+    .five .game { gap: 2.6rem; }
+    .five .desk { max-width: 26rem; margin: 0 auto; }
+    .five .cards { max-width: 30rem; margin: 3rem auto 0; }
+    .five .cards div { height: auto; }
     .prints { gap: 3rem; max-width: 30rem; margin: 0 auto; }
     .more ul { grid-template-columns: repeat(2, 1fr); }
     .try { grid-template-columns: 1fr; gap: 1rem; padding: 1.6rem; }
@@ -463,6 +486,7 @@
       <a class="brand" href="#"><img src="obrazky/logo.png" width="46" height="46" alt="">LAMPIS</a>
       <nav class="links" aria-label="Na stránce">
         <a href="#ukazka">Ukázka</a>
+        <a href="#piskvorky">Piškvorky</a>
         <a href="#pribeh">Kdo ho udělal</a>
         <a href="#bezpeci">Je bezpečný?</a>
         <a href="#zacit">Jak začít</a>
@@ -632,6 +656,32 @@
       <li><div style="--c:#fff7ed"><img src="obrazky/umi-hlas.svg" width="240" height="150" loading="lazy" alt=""></div><h3>Zápasy umí i&nbsp;vyhlásit</h3><p>Kdo chce, nechá si číst nahlas, kdo jde k&nbsp;jakému stolu.</p></li>
       <li><div style="--c:#fefce8"><img src="obrazky/umi-pdf.svg" width="240" height="150" loading="lazy" alt=""></div><h3>Výsledky v&nbsp;PDF</h3><p>Na nástěnku, na web nebo do e-mailu. I&nbsp;z&nbsp;dřívějších turnajů.</p></li>
       <li><div style="--c:#eef2ff"><img src="obrazky/umi-volejbal.svg" width="240" height="150" loading="lazy" alt=""></div><h3>Umí i&nbsp;volejbal</h3><p>Týmy, kurty a&nbsp;sety do 25. Data má zvlášť od stolního tenisu.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="five" id="piskvorky">
+  <div class="wrap">
+    <div class="game">
+      <div>
+        <h2>Nově i&nbsp;turnaj v&nbsp;piškvorkách</h2>
+        <p>Stačí papír, tužky a&nbsp;seznam jmen. Losování, pořadí i&nbsp;pavouk má zase na starosti program.</p>
+        <ul class="rules">
+          <li>Každá dvojice hraje dva duely, takže začíná jednou každý.</li>
+          <li>Za výhru jsou 2&nbsp;body, za remízu 1. V&nbsp;pavouku po remíze rozhodne další duel.</li>
+          <li>Hraje se ve skupinách s&nbsp;pavoukem, každý s&nbsp;každým, nebo švýcarským systémem.</li>
+          <li>Hráče, turnaje i&nbsp;zálohy mají piškvorky vlastní. Přepnete na ně nahoře v&nbsp;liště a&nbsp;se stolním tenisem se nic nesmíchá.</li>
+        </ul>
+      </div>
+      <div class="desk">
+        <img class="sheet" src="obrazky/piskvorky-hra.svg" width="720" height="778" loading="lazy" alt="Partie piškvorek na čtverečkovaném papíře, pět křížků v řadě je přeškrtnutých a pod nimi je napsáno Pět v řadě vyhrává">
+        <img class="pencil" src="obrazky/tuzka.svg" width="362" height="44" loading="lazy" alt="">
+      </div>
+    </div>
+    <ul class="cards">
+      <li><div style="--c:#e0e7ff"><img src="obrazky/piskvorky-vysledek.webp" width="1024" height="576" loading="lazy" alt="Okno s výsledky 4:0, 3:1, 0:4, 1:3 a 2:2 remíza"></div><h3>Výsledek na dvě klepnutí</h3><p>Od 4:0 po 0:4, i&nbsp;s&nbsp;remízou. Další dvojici pošle ke stolu program.</p></li>
+      <li><div style="--c:#dcfce7"><img src="obrazky/piskvorky-kola.webp" width="1132" height="680" loading="lazy" alt="Volba počtu kol: 3 kola potrvají hodinu a tři čtvrtě, 7 kol tři a tři čtvrtě hodiny"></div><h3>Tolik kol, kolik máte času</h3><p>Ve švýcarském systému nikdo nevypadne. Počet kol změníte i&nbsp;během turnaje.</p></li>
+      <li><div class="paper" style="--c:#fef3c7"><img src="obrazky/piskvorky-arch.webp" width="1200" height="848" loading="lazy" alt="Herní arch se dvěma plochami 15 × 15 a se jmény hráčů"></div><h3>Herní archy k&nbsp;vytištění</h3><p>Dvě plochy 15&nbsp;×&nbsp;15 na jednom listu, i&nbsp;se jmény z&nbsp;turnaje.</p></li>
     </ul>
   </div>
 </section>

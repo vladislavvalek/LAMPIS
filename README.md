@@ -7,6 +7,7 @@ Program na turnaje ve stolním tenise. Učitel a pinčák si ho udělal pro sebe
 **Stažení, video a návod: [vladislavvalek.github.io/LAMPIS](https://vladislavvalek.github.io/LAMPIS/)**
 
 - Zapíšete hráče a výsledky. Program rozlosuje skupiny, posílá hráče ke stolům, počítá pořadí a nakreslí pavouk.
+- Umí i volejbal a piškvorky, každý sport má vlastní hráče a turnaje.
 - Nic nikam neposílá. Hráči i výsledky zůstanou ve vašem počítači.
 - Nejnovější verze pro Windows 10 a 11 je vždycky mezi [vydáními](https://github.com/vladislavvalek/LAMPIS/releases/latest).
 
